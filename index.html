@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA Assa'adah</title>
+    <link id="favicon" rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        .bg-navy { background-color: #0f294a; }
+        .bg-navy-light { background-color: #163a6b; }
+        .text-navy { color: #0f294a; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .page-section { display: none; animation: fadeIn 0.25s ease-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        img { max-width: 100%; }
+
+        /* 1. INTRO WEB / PRELOADER */
+        #intro-preloader { transition: opacity 0.55s ease, visibility 0.55s ease; }
+        #intro-preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        @keyframes introPulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(251, 191, 36, 0.35); }
+            50% { transform: scale(1.06); box-shadow: 0 0 45px rgba(251, 191, 36, 0.75); }
+        }
+        @keyframes introBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes introSpinSoft {
+            0%, 100% { transform: rotate(-8deg) scale(0.98); }
+            50% { transform: rotate(8deg) scale(1.04); }
+        }
+        @keyframes introZoomIn {
+            0%, 100% { transform: scale(0.88); opacity: 0.85; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .intro-anim-pulse_glow { animation: introPulseGlow 1.8s ease-in-out infinite; }
+        .intro-anim-bounce { animation: introBounce 1.3s ease-in-out infinite; }
+        .intro-anim-spin_soft { animation: introSpinSoft 2.4s ease-in-out infinite; }
+        .intro-anim-zoom_in { animation: introZoomIn 1.7s ease-in-out infinite; }
+        .intro-anim-none { animation: none; }
+
+        /* 2. HEADER 5 ANIMASI DEFAULT */
+        @keyframes headerGlowGold {
+            0%, 100% { box-shadow: 0 4px 18px rgba(251, 191, 36, 0.18); border-bottom-color: rgba(251, 191, 36, 0.35); }
+            50% { box-shadow: 0 6px 28px rgba(251, 191, 36, 0.5); border-bottom-color: rgba(251, 191, 36, 0.9); }
+        }
+        @keyframes headerGradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes headerFloatSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(2px); }
+        }
+        @keyframes headerPulseBorder {
+            0%, 100% { border-bottom: 2px solid rgba(255,255,255,0.15); }
+            50% { border-bottom: 2px solid rgba(251,191,36,0.95); }
+        }
+        @keyframes headerShimmerLine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .header-anim-glow_gold { animation: headerGlowGold 3s ease-in-out infinite; }
+        .header-anim-gradient_flow {
+            background: linear-gradient(90deg, #0b1f3a, #0f294a, #1d4ed8, #0f294a, #0b1f3a);
+            background-size: 300% 300%;
+            animation: headerGradientFlow 7s ease infinite;
+        }
+        .header-anim-float_subtle { animation: headerFloatSubtle 3.5s ease-in-out infinite; }
+        .header-anim-pulse_border { animation: headerPulseBorder 2.4s ease-in-out infinite; }
+        .header-anim-shimmer_line::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, #fbbf24, #38bdf8, transparent);
+            background-size: 200% 100%; animation: headerShimmerLine 2.6s linear infinite;
+        }
+        .header-anim-none { animation: none; }
+
+        /* 3. HERO 5 ANIMASI LATAR DEFAULT */
+        @keyframes heroGradientWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-anim-gradient_wave {
+            background: linear-gradient(125deg, #0b1f3a, #0f294a, #1e3a8a, #163a6b, #0b1f3a);
+            background-size: 300% 300%; animation: heroGradientWave 10s ease infinite;
+        }
+        @keyframes heroOrbsFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(22px, -18px) scale(1.12); }
+        }
+        .hero-anim-floating_orbs::before, .hero-anim-floating_orbs::after {
+            content: ""; position: absolute; border-radius: 9999px; filter: blur(48px); opacity: 0.35;
+            animation: heroOrbsFloat 7s ease-in-out infinite; pointer-events: none;
+        }
+        .hero-anim-floating_orbs::before { width: 240px; height: 240px; background: #fbbf24; top: -40px; left: 8%; }
+        .hero-anim-floating_orbs::after { width: 280px; height: 280px; background: #38bdf8; bottom: -60px; right: 6%; animation-delay: 2s; }
+        @keyframes heroGridShift { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+        .hero-anim-shimmer_grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 40px 40px; animation: heroGridShift 8s linear infinite;
+        }
+        @keyframes heroPulseRadial {
+            0%, 100% { opacity: 0.25; transform: scale(0.95); }
+            50% { opacity: 0.55; transform: scale(1.12); }
+        }
+        .hero-anim-pulse_radial {
+            background: radial-gradient(circle at 50% 45%, rgba(251,191,36,0.38), transparent 62%);
+            animation: heroPulseRadial 5s ease-in-out infinite;
+        }
+        @keyframes heroStarTwinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.75; } }
+        .hero-anim-starfield_sparkle {
+            background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                              radial-gradient(2px 2px at 140px 80px, #fde68a, transparent),
+                              radial-gradient(1.5px 1.5px at 260px 50px, #bae6fd, transparent);
+            background-size: 320px 180px; animation: heroStarTwinkle 3.5s ease-in-out infinite;
+        }
+
+        /* 4. DEWAN GURU SELEKSI & ANIMASI MELAYANG */
+        @keyframes guruSelectedFloat {
+            0%, 100% { transform: translateY(0) scale(1.03); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        .guru-card { cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .guru-card img { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+        .guru-card-selected {
+            border-color: #f59e0b !important;
+            background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%) !important;
+            box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.35) !important;
+        }
+        .guru-card-selected img {
+            animation: guruSelectedFloat 2.4s ease-in-out infinite;
+            border-color: #f59e0b !important;
+            box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.55) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== INTRO WEB / PRELOADER ==================== -->
+    <div id="intro-preloader" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#163a6b] flex flex-col items-center justify-center p-6 text-center">
+        <div id="intro-logo-box" class="intro-anim-pulse_glow w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white p-3 flex items-center justify-center border-2 border-amber-400/80 mb-5">
+            <img id="intro-logo-img"
+                 src="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000"
+                 onerror="this.src='https://placehold.co/150x150/fbbf24/0f294a?text=MA'"
+                 alt="Logo MA Assa'adah" class="w-full h-full object-contain">
+        </div>
+        <h1 id="intro-title-el" class="text-xl sm:text-2xl font-extrabold text-white tracking-wide">MA Assa'adah</h1>
+        <p id="intro-subtitle-el" class="text-xs sm:text-sm text-amber-300 font-medium mt-1">Berakhlak Mulia, Unggul &amp; Berprestasi</p>
+        <div class="w-48 sm:w-56 h-1.5 bg-white/15 rounded-full overflow-hidden mt-6">
+            <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-amber-500 rounded-full transition-all duration-100" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header id="main-header" class="bg-navy text-white sticky top-0 z-40 shadow-lg border-b border-amber-400/30 w-full relative header-anim-glow_gold">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-2">
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0">
+                    <img id="nav-logo"
+                         src="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000"
+                         onerror="this.src='https://placehold.co/100x100/fbbf24/0f294a?text=MA'"
+                         alt="Logo MA Assa'adah"
+                         class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl object-contain bg-white p-1 shadow border border-amber-300/60 shrink-0">
+                    <div class="min-w-0">
+                        <div id="nav-nama-sekolah" class="font-extrabold text-sm sm:text-base md:text-lg tracking-tight leading-tight text-white group-hover:text-amber-300 transition truncate">MA Assa'adah</div>
+                        <div id="nav-tagline" class="text-[10px] sm:text-[11px] md:text-xs text-amber-300/90 font-medium truncate max-w-[180px] sm:max-w-[260px] md:max-w-none">Berakhlak Mulia, Unggul &amp; Berprestasi</div>
+                    </div>
+                </button>
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Beranda</button>
+                    <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Profil</button>
+                    <button onclick="navigateTo('guru')" data-nav="guru" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Guru</button>
+                    <button onclick="navigateTo('fasilitas')" data-nav="fasilitas" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Fasilitas</button>
+                    <button onclick="navigateTo('kegiatan')" data-nav="kegiatan" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Kegiatan</button>
+                    <button onclick="navigateTo('ekskul')" data-nav="ekskul" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Ekskul</button>
+                    <button onclick="navigateTo('ppdb')" data-nav="ppdb" class="ml-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy text-sm font-bold shadow transition whitespace-nowrap">PPDB</button>
+                    <button onclick="openLoginModal()" class="ml-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i> Admin
+                    </button>
+                </nav>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg hover:bg-white/10 text-amber-300 shrink-0" aria-label="Menu">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-light border-t border-white/10 px-4 py-3 space-y-1.5">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Beranda</button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Profil &amp; Visi Misi</button>
+            <button onclick="navigateTo('guru'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Dewan Guru</button>
+            <button onclick="navigateTo('fasilitas'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Fasilitas</button>
+            <button onclick="navigateTo('kegiatan'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Dokumentasi Kegiatan</button>
+            <button onclick="navigateTo('ekskul'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Ekstrakurikuler</button>
+            <button onclick="navigateTo('ppdb'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold bg-amber-400 text-navy mt-2">Pendaftaran PPDB</button>
+            <button onclick="openLoginModal(); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-white/10 text-amber-300">
+                <i class="fa-solid fa-user-shield mr-2"></i>Portal Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 w-full">
+
+        <!-- Tombol Kembali (Aman untuk Google Sites & Mobile) -->
+        <div id="back-nav-bar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <button type="button" onclick="goBackPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-navy font-bold text-xs sm:text-sm shadow-sm transition">
+                <i class="fa-solid fa-arrow-left text-amber-500"></i>
+                <span>Kembali</span>
+            </button>
+        </div>
+
+        <!-- 1. HOME -->
+        <section id="page-home" class="page-section active">
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#0f294a] via-[#163a6b] to-[#0f294a] text-white py-10 sm:py-14 lg:py-20">
+                <div id="hero-bg-layer" class="absolute inset-0 pointer-events-none hero-anim-gradient_wave"></div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                        <div class="space-y-4 sm:space-y-5 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] sm:text-xs font-bold">
+                                <i class="fa-solid fa-graduation-cap"></i> Penerimaan Peserta Didik Baru Dibuka
+                            </span>
+                            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                                Mencetak Generasi <span class="text-amber-400">Islami, Cerdas</span> &amp; Berprestasi
+                            </h1>
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                Selamat datang di portal resmi <strong>MA Assa'adah</strong>. Kami memadukan kurikulum madrasah berkualitas dengan pembinaan akhlakul karimah untuk menyiapkan masa depan gemilang.
+                            </p>
+                            <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-2">
+                                <button onclick="navigateTo('ppdb')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-extrabold text-sm shadow-lg transition">
+                                    Daftar PPDB Sekarang <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                </button>
+                                <button onclick="navigateTo('profil')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition">
+                                    Lihat Profil Madrasah
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slider Foto Gedung -->
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 bg-navy-light group">
+                                <img id="home-foto-sekolah"
+                                     src="https://placehold.co/800x450/0f294a/fbbf24?text=Foto+Gedung+MA+Assa'adah"
+                                     onerror="this.src='https://placehold.co/800x450/0f294a/fbbf24?text=Foto+Gedung+MA+Assa%27adah'"
+                                     alt="Foto Sekolah MA Assa'adah"
+                                     class="w-full h-52 sm:h-64 md:h-80 lg:h-72 xl:h-80 object-cover transition-opacity duration-500">
+                                <button type="button" onclick="changeHeroSlide(-1)" aria-label="Foto sebelumnya"
+                                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button type="button" onclick="changeHeroSlide(1)" aria-label="Foto berikutnya"
+                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                                <div id="hero-slider-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-2.5 sm:p-3 text-center">
+                                    <div id="stat-siswa" class="text-l
